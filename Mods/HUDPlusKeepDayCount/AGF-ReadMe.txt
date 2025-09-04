@@ -1,10 +1,6 @@
-HUDPlus - BMCounter07Days-KeppDayCount
-7d2d V2 - v1.0.0
+HUDPlus - BMCounter-KeepDayCount
+7d2d V2 - v2.0.0
 
-
-*** This only works if Bloodmoon is set to Every 7 Days without variations! ***
-
-*** This version keeps the Day Count***
 
 ______________________________________________________________________________________________________________________
 README TABLE OF CONTENTS
@@ -50,18 +46,23 @@ ________________________________________________________________________________
 	-This is a server-side mod, meaning this mod can be installed on JUST the server and will work automatically for joining players.
 	-Works with EAC on or off.
 	-All 14 languages supported
-	-HUDPlus - BMCounter07Days-KeppDayCount is SAFE to install on new or existing games.
-	-HUDPLus - BMCounter07Days-KeppDayCount is SAFE to remove from an existing game.
+	-HUDPlus - BMCounter-KeepDayCount is SAFE to install on new or existing games.
+	-HUDPLus - BMCounter-KeepDayCount is SAFE to remove from an existing game.
 
 
 ______________________________________________________________________________________________________________________
 4.  FEATURES
 
-	-This adds a blood moon countdown under the compass
-	
-	-THIS VERSION IS FOR EVERY 7 DAYS
+	-This adds a blood moon countdown under the compass.
+	-Currently works with these Blood Moon fixed frequencies:
+		-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 20, 28, 30
+	-If the frequency or bloodmoon range is different than the above, the changes will not apply.
 
 ______________________________________________________________________________________________________________________
 5.  CHANGELOG
+v2.0.0
+-Made a single one that accounts for multiple blood moon fixed frequencies in one.
+-Adjusted to handle other HUDPlus features conditionally.
+
 v1.0.0
 -Just made it.
