@@ -1,5 +1,5 @@
 HUDPlus 1Main
-7d2d Version 2 - v5.0.1
+7d2d Version 2 - v5.2.0
 
 
 ______________________________________________________________________________________________________________________
@@ -43,7 +43,7 @@ ________________________________________________________________________________
 
 	-This is a server-side mod, meaning this mod can be installed on JUST the server and will work automatically for joining players.
 	-Works with EAC on or off.
-	-All 14 languages supported
+	-All 13 languages supported
 	-HUDPlus-1Main is SAFE to install on new or existing games.
 	-HUDPlus-1Main is SAFE to remove from an existing game.
 
@@ -66,10 +66,25 @@ ________________________________________________________________________________
 	-Simple color coordination of interactive blocks or npcs.
 	-5 crafting slots positioned evenly.
 	-Read schematics / magazines / books have read book icon of slight transparency and green
-
-
+	
+	-Now checks from a server point of view if someone has the client side installed, they get those benefits as well.
+	
 ______________________________________________________________________________________________________________________
 5.  CHANGELOG
+v5.2.0
+-Updated to allow working with 7d2d version 2.5. (Still works with versions 2.0 through 2.4)
+
+v5.1.0
+-Updated method of checking if someone has the "enhanced patch" installed or not.
+-The coding changes of the enhanced patch at now within this file's code.
+-When showing the amounts of food or water, also shows the max amount to be considered full.
+-Removed the excess files in early attempt at utilizing the new conditional system.
+-Finally removed the stats that display while on the death screen.
+-The location/skulls in the menus, its background was light grey instead of dark.
+
+v5.0.2
+-Added conditional for my new backpack option.
+
 v5.0.1
 -Left out a conditional format associated with storages and my backpacks conflicting. Now fixed.
 

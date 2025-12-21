@@ -35,4 +35,7 @@ xuiTemperature,,,,,"Temperature",,"Temperatur","Temperatura","Température","Tem
 xuiWaterAmount,,,,,"Water Amount",,"Wassermenge","Cantidad de agua","Quantité d'eau","Importo dell'acqua","水量","물 금액","Ilość wody","Quantidade de água.","Сумма воды","Su miktarı","水量","水量"
 xuiWaterPercentage,,,,,"Water Percentage",,"Wasseranteil","Porcentaje de agua","Pourcentage d'eau","Percentuale di acqua","水の割合","물 백분율","Procent wody","Porcentagem de água.","Процент воды","Su yüzdesi","水百分比","水百分比"
 agfTime,,,,,"Time",,"Zeit","Hora","Heure","Ora","時間","시간","Godzina","Hora","Время","Saat","时间","時間"
+xuiFoodAmountMax,,,,,"Food Amount - Full",,"Lebensmittelmenge - Ganz","Cantidad de alimentos - completa","Quantité alimentaire - Total","Importo del cibo - Pieno","食糧量 - フル","음식 금액 - 전체","Kwota żywności - Pełnia","Quantidade de comida - Cheio","Сумма еды - Полностью","Gıda miktarı - Tam","粮食金额 - 完整","糧食金額 - 全部"
+xuiWaterAmountMax,,,,,"Water Amount - Full",,"Wassermenge - Ganz","Cantidad de agua - completa","Quantité d'eau - Total","Importo dell'acqua - Pieno","水量 - フル","물 금액 - 전체","Ilość wody - Pełnia","Quantidade de água. - Cheio","Сумма воды - Полностью","Su miktarı - Tam","水量 - 完整","水量 - 全部"
+xuiTemp,,,,,"Temp",,"Temp","Temp","Temp","Temperatura","温度","온도","Temp","Temperatura","Темп","Sıcaklığı","温度","溫度"
 

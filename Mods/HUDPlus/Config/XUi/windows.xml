@@ -4,8 +4,6 @@
 	<!--LOCKABLE SLOTS CHANGES-->
 		<set xpath="/windows/window[@name='windowBackpack']/panel/rect/button[@name='btnToggleLockMode']/@style">icon32px, press, agfLock</set>
 
-
-
 	<!--LOCATION INDICATOR ADJUSTMENTS-->
 		<!--Removes the location / skulls-->
 		<remove xpath="/windows/window[@name='windowLocation']"/>
@@ -35,7 +33,7 @@
 		<!--Added the location display onto every window. -->
 		<append xpath="/windows/window[@name='windowNonPagingHeader']">
 			<rect name="Location" pos="525, -4" anchor="CenterTop" width="240" height="60" depth="-20" controller="Location">	
-				<sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="[darkestGrey]" height="46" width="250" type="sliced" />
+				<sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="0,0,0,225" foregroundlayer="true" height="46" width="250" type="sliced" />
 				<label depth="3" text="{locationname}" font_size="20" justify="center" pos="6,2" height="28" />
 				<sprite depth="2" pos="5, -20" name="windowicon" width="16" height="16" sprite="ui_game_loot_stage_bad" visible="{visible_loot_max}" />
 				<grid pos="125, -28" pivot="center" cols="8" cell_width="18" cell_height="16">
@@ -55,7 +53,7 @@
 		</append>
 		<append xpath="/windows/window[@name='windowPagingHeader']">
 			<rect name="Location" pos="725, -4" anchor="CenterTop" width="240" height="60" depth="-20" controller="Location">	
-				<sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="[darkestGrey]" height="46" width="250" type="sliced" />
+				<sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="0,0,0,225" foregroundlayer="true" height="46" width="250" type="sliced" />
 				<label depth="3" text="{locationname}" font_size="20" justify="center" pos="6,2" height="28" />
 				<sprite depth="2" pos="5, -20" name="windowicon" width="16" height="16" sprite="ui_game_loot_stage_bad" visible="{visible_loot_max}" />
 				<grid pos="125, -28" pivot="center" cols="8" cell_width="18" cell_height="16">
@@ -156,14 +154,18 @@
 				(windows.xml) For consistent distance between margins and stats, made positional adjustments to lower right display.
 				(Localization.txt) Created tooltip_key descriptions of stats not included in default localization.
 -->
-
+<conditional>
+	<!--Code for 7d2d versions 2.0 through 2.4 -->
+	<if cond="game_version() &gt;= version(1,2,0) and game_version() &lt; version(1,2,5)">
+		<!--Removed default lower left stats--><remove xpath="/windows/window[@name='HUDLeftStatBars']"/><!--Removed the display stats off of the toolbelt.--><remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Water']" /><!--water display--><remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Food']" /><!--food display--><remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='0,6']" /><!--XP display--><!--Appended new display with positioning and details.--><append xpath="/windows"><window name="HUDLeftStatBars" anchor="LeftBottom"><rect name="hud" pos="9,145" rows="2" cols="1" width="168" side="right" ><!--Stealth Bar Adjustment--><rect pos="1,55" width="150" height="36" controller="HUDStatBar" stat_type="Stealth" visible="{statvisible}"><sprite depth="1" name="border" color="0,0,0,150" height="36" type="sliced" /><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" type="filled" fill="1" /><filledsprite depth="4" name="BarContent" color="{stealthcolor}" type="filled" fill="0" /><sprite depth="5" name="Icon" atlas="{staticonatlas|once}" sprite="{staticon|once}" size="32,32" pos="2,-2" foregroundlayer="true"/><label depth="6" name="TextContent" pos="38,-5" font_size="28" color="[white]" justify="center" text="{statcurrent}" height="34" width="100"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="1" /><filledsprite depth="3" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="1" /></rect><!--Health Bar Adjustment--><rect pos="1,15" width="150" height="36" controller="HUDStatBar" stat_type="Health" visible="{statvisible}" ><sprite depth="1" name="border" color="0,0,0,235" type="sliced"/><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="149" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="5" name="BarContent" color="255,0,0,180" width="149" type="filled" fill="0" /><sprite depth="6" name="Icon" atlas="{staticonatlas|once}" sprite="{staticon|once}" size="28,28" pos="2,-4" foregroundlayer="true"/><label depth="7" name="TextContent" pos="46,-5" font_size="28" color="[white]" text="{statcurrentwithmax}" height="34"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="{statmodifiedmax}" /></rect><!--Stamina Bar Adjustment--><rect pos="1,-25" width="150" height="36" controller="HUDStatBar" stat_type="Stamina" visible="{statvisible}" ><sprite depth="1" name="border" color="0,0,0,235" type="sliced"/><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="149" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="5" name="BarContent" color="0,54,255,180" width="149" type="filled" fill="0" /><sprite depth="6" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_agility" size="32,32" pos="2,-2" foregroundlayer="true"/><label depth="7" name="TextContent" pos="46,-5" font_size="28" color="[white]" text="{statcurrentwithmax}" height="34"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><sprite depth="8" visible="{sprintactive}" name="sprint" atlas="{uiatlas}" sprite="server_z_always_run" size="36,36" pos="147,-19" pivot="left"/></rect><!--XP Bar Adjustments, Now Circle--><rect name="XPStuff" pos="76,-103" width="75" height="75" cursor_area="true" xp_fill_speed="2" controller="HUDStatBar" visible="{statvisible}"><sprite depth="8" height="77" width="77" name="border" sprite="ui_game_filled_circle" color="[black]" pivot="center" globalopacity="false"/><sprite depth="9" name="center" sprite="ui_game_filled_circle" color="115,115,115" pivot="center" globalopacity="false"/><sprite depth="10" height="69" width="69" name="border" sprite="ui_game_filled_circle" color="[black]" pivot="center" globalopacity="false"/><sprite depth="11" height="69" width="69" name="background" sprite="ui_game_filled_circle" color="{xpcolor}" pivot="center" globalopacity="false" type="filled" fill="{xp}" filldirection="radial360" controller="ToolbeltWindow"/><sprite depth="12" width="55" height="55" name="center" sprite="ui_game_filled_circle" color="115,115,115" pivot="center" globalopacity="false"/><label depth="15" pos="0,9" name="Level" width="45" height="42" pivot="center" justify="center" text="LEVEL" font_size="18"/><label depth="15" pos="0,-10" name="LevelNumber" width="45" height="42" pivot="center" justify="center" text="{cvar($LastPlayerLevel)}" font_size="20" controller="MapStats" /></rect><conditional evaluator="client" ><if cond="mod_loaded('AGF-V2-HUDPlus-EnhancedPatch-ClientSideNoEAC')"><!--shows the updated stuff if the .dll modlet is installed.--><rect controller="PlayerStats, PlayerStatController" ><rect name="XPtoNextLVL" pos="164,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}"><sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/><sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_block_upgrade" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiXPToNextLevel"/><label depth="15" name="LevelNumber" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerXPToNextLevel}" font_size="22" tooltip_key="xuiXPToNextLevel"/></rect><rect name="LootStage" pos="226,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}"><sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/><sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_shopping_cart" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiLootstage"/><label depth="15" name="LevelNumber" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerLootStage}" font_size="22" tooltip_key="xuiLootstage"/></rect><rect name="Elevation" pos="288,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}"><sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/><sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_survival" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiElevation"/><label depth="15" name="elevationStat" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{mapelevation}" font_size="22" tooltip_key="xuiElevation" controller="MapStats" /></rect><rect name="LootStage" pos="350,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}"><sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/><sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_backpack" color="[iconColor]" foregroundlayer="true" tooltip_key="inpActInventoryName"/><label depth="15" name="LevelNumber" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerBagUsedSlots}[bfb088]/{PlayerBagSize}[-]" font_size="22" tooltip_key="inpActInventoryName"/></rect><!--Food Bar Adjustments--><rect name="food" pos="1,-64" width="75" height="77" controller="HUDStatBar" stat_type="Food" visible="{statvisible}"><sprite depth="1" name="border" color="0,0,0,235" type="sliced" /><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="5" name="BarContent" color="0,150,54,180" width="75" type="filled" fill="0" filldirection="vertical" /><label depth="7" name="TextContent" pos="0,-2" font_size="18" color="[white]" text="{PlayerFood}" height="34" width="42" justify="center" tooltip_key="xuiFoodAmount" /><sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_fork" size="22,28" pos="11,-47" foregroundlayer="true" tooltip_key="xuiFoodAmount"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}"/></rect><!--Water Bar Adjustments--><rect name="water" pos="76,-64" width="75" height="77" controller="HUDStatBar" stat_type="Water" visible="{statvisible}"><sprite depth="1" name="border" color="0,0,0,235" type="sliced"/><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}"/><filledsprite depth="5" name="BarContent" color="0,200,255,180" width="75" type="filled" fill="0" filldirection="vertical" globalopacity="false"/><label depth="7" name="TextContent" pos="34,-2" font_size="18" color="[white]" text="{PlayerWater}" height="34" width="42" justify="center" tooltip_key="xuiWaterAmount"/><sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_water" size="30,30" pos="38,-45" foregroundlayer="true" tooltip_key="xuiWaterAmount"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /></rect></rect></if><else><!--The server side only stuff--><!--Player Elevation--><rect name="Elevation" pos="160,-93" rows="1" cols="1" width="84" controller="HUDStatBar" visible="{statvisible}"><sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/><sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_survival" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiElevation"/><label depth="15" name="elevationStat" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{mapelevation}" font_size="22" tooltip_key="xuiElevation" controller="MapStats" /></rect><!--Food Bar Adjustments--><rect name="food" pos="1,-64" width="75" height="77" controller="HUDStatBar" stat_type="Food" visible="{statvisible}"><sprite depth="1" name="border" color="0,0,0,235" type="sliced" /><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="5" name="BarContent" color="0,150,54,180" width="75" type="filled" fill="0" filldirection="vertical" /><sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_fork" size="22,28" pos="11,-47" foregroundlayer="true" tooltip_key="xuiFoodPercentage"/><label depth="7" name="TextContent" pos="0,-2" font_size="18" color="[white]" text="{statcurrent}%" height="34" width="42" justify="center" tooltip_key="xuiFoodPercentage" /><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}"/></rect><!--Water Bar Adjustments--><rect name="water" pos="76,-64" width="75" height="77" controller="HUDStatBar" stat_type="Water" visible="{statvisible}"><sprite depth="1" name="border" color="0,0,0,235" type="sliced"/><sprite depth="2" name="background" color="0,0,0,140" type="sliced" /><filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}"/><filledsprite depth="5" name="BarContent" color="0,200,255,180" width="75" type="filled" fill="0" filldirection="vertical" globalopacity="false"/><sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_water" size="30,30" pos="38,-45" foregroundlayer="true" tooltip_key="xuiWaterPercentage"/><label depth="7" name="TextContent" pos="34,-2" font_size="18" color="[white]" text="{statcurrent}%" height="34" width="42" justify="center" tooltip_key="xuiWaterPercentage"/><sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/><filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /><filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" /></rect></else></conditional></rect><!--Adjusted surrounding windows to fit changes, such as God Mode / buff popups--><rect name="hud" pos="91,187" side="left" controller="BuffPopoutList" pivot="BottomLeft" ><panel width="168" height="46" name="item" visible="false" pivot="right" disableautobackground="true" pos="70, 0" style="press" sound="[recipe_click]" on_hover="true" ><sprite depth="3" pos="0,0" name="Background" sprite="ui_game_popup" height="46" width="162" pivot="center" flip="Horizontally" color="[transparent]" /><sprite depth="4" name="Icon" size="40,40" pos="-54,0" pivot="center" color="[transparent]"/><label depth="6" name="TextContent" pos="-37,0" font_size="28" color="[white]" justify="center" width="118" height="40" pivot="left"/></panel></rect></window></append><!--For consistent distance between margins and stats, made positional adjustments to lower right display--><set xpath="/windows/window[@name='HUDRightStatBars']/grid[@pos='-194,55']/@pos">-194,50</set><set xpath="/windows/window[@name='HUDRightStatBars']/rect[@pos='-177,106']/@pos">-177,100</set>
+	</if>	
+	<!--Code for 7d2d versions 2.5 -->
+	<if cond="game_version() &gt;= version(1,2,5)">
 	<!--Removed default lower left stats-->
 		<remove xpath="/windows/window[@name='HUDLeftStatBars']"/>	
 		
 	<!--Removed the display stats off of the toolbelt.-->
-		<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Water']" /><!--water display-->
-		<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Food']" />	<!--food display-->
-		<remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='0,6']" /><!--XP display-->
+		<remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='0,8']" /><!--XP display-->
 		
 	<!--Appended new display with positioning and details.-->
 		<append xpath="/windows">
@@ -173,15 +175,11 @@
 				<!--Stealth Bar Adjustment-->
 				<rect pos="1,55" width="150" height="36" controller="HUDStatBar" stat_type="Stealth" visible="{statvisible}">
 					<sprite depth="1" name="border" color="0,0,0,150" height="36" type="sliced" />						
-					<sprite depth="2" name="background" color="0,0,0,140" type="sliced" />
-					
-					<filledsprite depth="3" name="background" color="110,110,110,128" type="filled" fill="1" />
-					
-					<filledsprite depth="4" name="BarContent" color="{stealthcolor}" type="filled" fill="0" />
-					
+					<sprite depth="2" name="background" color="0,0,0,140" type="sliced" />					
+					<filledsprite depth="3" name="background" color="110,110,110,128" type="filled" fill="1" />					
+					<filledsprite depth="4" name="BarContent" color="{stealthcolor}" type="filled" fill="{statfill}" />					
 					<sprite depth="5" name="Icon" atlas="{staticonatlas|once}" sprite="{staticon|once}" size="32,32" pos="2,-2"  foregroundlayer="true"/>
-					<label depth="6" name="TextContent" pos="38,-5" font_size="28" color="[white]" justify="center"  text="{statcurrent}" height="34" width="100"/>
-					
+					<label depth="6" name="TextContent" pos="38,-5" font_size="28" color="[white]" justify="center"  text="{statcurrent}" height="34" width="100"/>					
 					<sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/>
 					<filledsprite depth="8" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="1" />
 					<filledsprite depth="3" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="1" />
@@ -192,7 +190,7 @@
 					<sprite depth="1" name="border" color="0,0,0,235" type="sliced"/>
 					<sprite depth="2"  name="background" color="0,0,0,140" type="sliced" />
 					<filledsprite depth="3" name="background" color="110,110,110,128" width="149" type="filled" fill="{statmodifiedmax}" />
-					<filledsprite depth="5"  name="BarContent" color="255,0,0,180" width="149" type="filled" fill="0" />
+					<filledsprite depth="5"  name="BarContent" color="255,0,0,180" width="149" type="filled" fill="{statfill}" />
 					<sprite depth="6" name="Icon" atlas="{staticonatlas|once}" sprite="{staticon|once}" size="28,28" pos="2,-4" foregroundlayer="true"/>
 					<label depth="7" name="TextContent" pos="46,-5" font_size="28" color="[white]" text="{statcurrentwithmax}" height="34"/>
 					<sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/>
@@ -205,7 +203,7 @@
 					<sprite depth="1" name="border" color="0,0,0,235" type="sliced"/>						
 					<sprite depth="2" name="background" color="0,0,0,140" type="sliced" />
 					<filledsprite depth="3" name="background" color="110,110,110,128" width="149" type="filled" fill="{statmodifiedmax}" />
-					<filledsprite depth="5" name="BarContent" color="0,54,255,180" width="149" type="filled" fill="0" />
+					<filledsprite depth="5" name="BarContent" color="0,54,255,180" width="149" type="filled" fill="{statfill}" />
 					<sprite depth="6" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_agility" size="32,32" pos="2,-2" foregroundlayer="true"/>
 					<label depth="7" name="TextContent" pos="46,-5" font_size="28" color="[white]" text="{statcurrentwithmax}" height="34"/>
 					<sprite depth="8"  name="border" color="0,0,0,255" type="sliced" fillcenter="false"/>
@@ -213,16 +211,9 @@
 					<filledsprite depth="3" name="background" color="0,0,0,255" width="150" fillcenter="false" type="filled" fill="{statmodifiedmax}" />
 					<sprite depth="8" visible="{sprintactive}" name="sprint" atlas="{uiatlas}" sprite="server_z_always_run" size="36,36" pos="147,-19" pivot="left"/>
 				</rect>
-
-				<!--Outdoor Temperature and Player Elevation-->
-				<rect name="Elevation" pos="160,-93" rows="1" cols="1" width="84" controller="MapStats"  side="right">
-					<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
-					<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_survival" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiElevation"/>
-					<label depth="15"  name="elevationStat" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{mapelevation}" font_size="22" tooltip_key="xuiElevation"/>
-				</rect>						
 				
 				<!--XP Bar Adjustments, Now Circle-->
-				<rect name="XPStuff" pos="76,-103" width="75" height="75" cursor_area="true" xp_fill_speed="2" >
+				<rect name="XPStuff" pos="76,-103" width="75" height="75" cursor_area="true" xp_fill_speed="2" controller="HUDStatBar" visible="{statvisible}">
 					<sprite depth="8" height="77" width="77"  name="border" sprite="ui_game_filled_circle" color="[black]" pivot="center" globalopacity="false"/>			
 					<sprite depth="9" name="center" sprite="ui_game_filled_circle" color="115,115,115" pivot="center" globalopacity="false"/>
 					<sprite depth="10" height="69" width="69"  name="border" sprite="ui_game_filled_circle" color="[black]" pivot="center" globalopacity="false"/>				
@@ -230,16 +221,16 @@
 					<sprite depth="12" width="55" height="55" name="center" sprite="ui_game_filled_circle" color="115,115,115" pivot="center" globalopacity="false"/>
 					<label depth="15" pos="0,9" name="Level" width="45" height="42" pivot="center" justify="center" text="LEVEL" font_size="18"/>						
 					<label depth="15" pos="0,-10" name="LevelNumber" width="45" height="42" pivot="center" justify="center" text="{cvar($LastPlayerLevel)}" font_size="20" controller="MapStats" />						
-				</rect>
-											
+				</rect>	
+										
 				<!--Food Bar Adjustments-->			
 				<rect name="food" pos="1,-64" width="75" height="77"  controller="HUDStatBar" stat_type="Food" visible="{statvisible}">
 					<sprite depth="1" name="border" color="0,0,0,235" type="sliced" />									
 					<sprite depth="2" name="background" color="0,0,0,140" type="sliced" />
 					<filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}" />
-					<filledsprite depth="5" name="BarContent" color="0,150,54,180" width="75" type="filled" fill="0" filldirection="vertical" />
+					<filledsprite depth="5" name="BarContent" color="0,150,54,180" width="75" type="filled" fill="{statfill}" filldirection="vertical" />
 					<sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_fork" size="22,28" pos="11,-47" foregroundlayer="true" tooltip_key="xuiFoodPercentage"/>
-					<label depth="7" name="TextContent" pos="0,-2" font_size="18" color="[white]" text="{statcurrent}%" height="34" width="42" justify="center" tooltip_key="xuiFoodPercentage" />
+					<label depth="7" name="TextContent" pos="0,-2" font_size="30" color="[white]" text="{statcurrentwithmax}" height="34" width="46" justify="center" tooltip_key="xuiFoodPercentage" />
 					<sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/>
 					<filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" />
 					<filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}"/>
@@ -250,15 +241,50 @@
 					<sprite depth="1" name="border" color="0,0,0,235" type="sliced"/>
 					<sprite depth="2" name="background" color="0,0,0,140" type="sliced" />									
 					<filledsprite depth="3" name="background" color="110,110,110,128" width="75" type="filled" fill="{statmodifiedmax}"/>
-					<filledsprite depth="5" name="BarContent" color="0,200,255,180" width="75" type="filled" fill="0" filldirection="vertical" globalopacity="false"/>
+					<filledsprite depth="5" name="BarContent" color="0,200,255,180" width="75" type="filled" fill="{statfill}" filldirection="vertical" globalopacity="false"/>
 					<sprite depth="7" name="Icon" atlas="{staticonatlas|once}" sprite="ui_game_symbol_water" size="30,30" pos="38,-45" foregroundlayer="true" tooltip_key="xuiWaterPercentage"/>
-					<label depth="7" name="TextContent" pos="34,-2" font_size="18" color="[white]" text="{statcurrent}%"  height="34" width="42" justify="center" tooltip_key="xuiWaterPercentage"/>
+					<label depth="7" name="TextContent" pos="28,-2" font_size="30" color="[white]" text="{statcurrentwithmax}"  height="34" width="46" justify="center" tooltip_key="xuiWaterPercentage"/>
 					<sprite depth="8" name="border" color="0,0,0,255" type="sliced" fillcenter="false"/>
 					<filledsprite depth="8" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}" />
 					<filledsprite depth="3" name="background" color="0,0,0,255" width="75" fillcenter="false" type="filled" fill="{statmodifiedmax}"  />
 				</rect>	
-			</rect>
+								
 				
+				<conditional evaluator="client" >
+					<if cond="mod_loaded('AGF-V2-HUDPlus-EnhancedPatch-ClientSideNoEAC')"><!--shows the updated stuff if the .dll modlet is installed.-->
+						<rect controller="PlayerStats, PlayerStatController" >
+							<rect name="XPtoNextLVL" pos="164,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}">
+								<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
+								<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_block_upgrade" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiXPToNextLevel"/>
+								<label depth="15" name="LevelNumber"  pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerXPToNextLevel}" font_size="22" tooltip_key="xuiXPToNextLevel"/>
+							</rect>	
+							<rect name="LootStage" pos="226,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}">
+								<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
+								<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_shopping_cart" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiLootstage"/>
+								<label depth="15"  name="LevelNumber" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerLootStage}"  font_size="22" tooltip_key="xuiLootstage"/>
+							</rect>					
+							<rect name="Elevation" pos="288,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}">
+								<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
+								<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_survival" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiElevation"/>
+								<label depth="15"  name="elevationStat" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{mapelevation}" font_size="22" tooltip_key="xuiElevation" controller="MapStats"  />
+							</rect>	
+							<rect name="SlotsUsed" pos="350,-93" rows="1" cols="1" width="84" side="right" controller="HUDStatBar" visible="{statvisible}">
+								<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
+								<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_backpack" color="[iconColor]" foregroundlayer="true" tooltip_key="inpActInventoryName"/>
+								<label depth="15"  name="LevelNumber" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{PlayerBagUsedSlots}[bfb088]/{PlayerBagSize}[-]"  font_size="22" tooltip_key="inpActInventoryName"/>
+							</rect>						
+						</rect>			
+					</if>
+					<else><!--The server side only stuff-->
+					<!--Player Elevation-->
+						<rect name="Elevation" pos="160,-93" rows="1" cols="1" width="84" controller="HUDStatBar" visible="{statvisible}">
+							<sprite depth="2" name="background" pos="-5,4" width="54" height="52" color="0,0,0,255" type="sliced" sprite="ui_game_header_fill"/>
+							<sprite depth="2" name="windowIcon" pos="13,-2" width="19" height="19" sprite="ui_game_symbol_survival" color="[iconColor]" foregroundlayer="true" tooltip_key="xuiElevation"/>
+							<label depth="15"  name="elevationStat" pos="22,-34" width="46" height="42" pivot="center" justify="center" text="[DECEA3]{mapelevation}" font_size="22" tooltip_key="xuiElevation" controller="MapStats"  />
+						</rect>				
+					</else>	
+				</conditional>
+			</rect>		
 	<!--Adjusted surrounding windows to fit changes, such as God Mode / buff popups-->
 			<rect name="hud" pos="91,187" side="left" controller="BuffPopoutList" pivot="BottomLeft" >
 				<panel width="168" height="46" name="item" visible="false" pivot="right" disableautobackground="true" pos="70, 0" style="press" sound="[recipe_click]" on_hover="true" >
@@ -274,10 +300,9 @@
 	<!--For consistent distance between margins and stats, made positional adjustments to lower right display-->
 		<set xpath="/windows/window[@name='HUDRightStatBars']/grid[@pos='-194,55']/@pos">-194,50</set>
 		<set xpath="/windows/window[@name='HUDRightStatBars']/rect[@pos='-177,106']/@pos">-177,100</set>
+	</if>
 
-
-
-
+</conditional>
 
 <!--MAP IMPROVEMENTS
 	Feature: 	Map information moved to its own section next to the map with labels.
@@ -444,6 +469,9 @@
 		<!--Removed original Day and Time set-up.-->
 			<remove xpath="/windows/window[@name='windowCompass']/sprite[@pos='240,-60']"/>
 			
+<conditional>
+	<!--Code for 7d2d versions 2.0 through 2.4 -->
+	<if cond="game_version() &gt;= version(1,2,0) and game_version() &lt; version(1,2,5)">
 		<!--Recreated Day and Time seperately with backgrounds.-->
 			<append xpath="/windows/window[@name='windowCompass']">
 				<!--Day and Time-->		
@@ -455,8 +483,28 @@
 						<label depth="3" text="{# localization('agfTime')}" width="170" font_size="20" justify="center" pos="86,2" height="28" visible="{showtime}"/>
 						<label depth="3" text="[DECEA3]{time}" width="170" font_size="20" justify="center" pos="86,-20" height="28" visible="{showtime}"/>
 				</rect>	
-			</append>
+			</append>	
 	
+	</if>	
+	<if cond="game_version() &gt;= version(1,2,5)">	
+			<append xpath="/windows/window[@name='windowCompass']">
+				<!--Day and Time-->		
+				<rect name="hud" pos="-250,-4" rows="1" cols="1" width="250">
+						<sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="0,0,0,225" foregroundlayer="true" height="46" width="250" type="sliced" />
+						
+						<label depth="3" pos="40,-8" 	height="28" width="80"  text="{daytitle}" font_size="20" justify="center" pivot="center" visible="{showtime}"/>
+						<label depth="3" pos="40,-28" 	height="28" width="80"  text="[{daycolor}]{day}" font_size="20" justify="center"  pivot="center"   visible="{showtime}"/>
+						
+						<label depth="3" pos="120,-8" 	height="28" width="80"  text="{# localization('agfTime')}" font_size="20" justify="center" pivot="center"  visible="{showtime}"/>
+						<label depth="3" pos="120,-28" 	height="28" width="80"  text="[DECEA3]{time}" font_size="20" justify="center" pivot="center"   visible="{showtime}"/>
+						
+						<label depth="3" pos="200,-8" 	height="28" width="80"  text="{# localization('xuiTemp')}" font_size="20" justify="center"  pivot="center" visible="{showtime}"/>
+						<label depth="2" pos="200,-28"  height="28" width="80"  text=" [{outsidetempcolor}]{outsidetemp}[-]" font_size="20"  style="outline" upper_case="true"  pivot="center"  justify="center" visible="{showtime}"/>
+							
+				</rect>	
+			</append>
+	</if>
+</conditional>	
 		<!--Added the Day and Time onto every window.-->
 			<append xpath="/windows/window[@name='windowPagingHeader']">
 				<sprite depth="1" name="timeBackground" width="230" height="34" pos="-345,-5" color="[black]"/>
@@ -577,9 +625,9 @@
 			</append>	
 
 
-		
+<!--conditionals for version changes-->		
 	<conditional><!--Manages what to add for 7d2d version 2.2+ if without one of my backpacks-->
-		<if cond="game_version() &gt;= version(1,2,2) and mod_loaded('AGF-V2-Backpack60Plus') == false and mod_loaded('AGF-V2-Backpack72Plus') == false and mod_loaded('AGF-V2-Backpack84Plus') == false">
+		<if cond="game_version() &gt;= version(1,2,2) and game_version() &lt; version(1,2,5) and mod_loaded('AGF-V2-Backpack60Plus') == false and mod_loaded('AGF-V2-Backpack72Plus') == false and mod_loaded('AGF-V2-Backpack84Plus') == false and mod_loaded('AGF-V2-Backpack120-1Plus') == false">
 				<set xpath="/windows/window[@name='windowLooting']/panel/rect/button[@name='btnToggleLockMode']/@style">icon32px, press, agfLock</set>
 				<set xpath="/windows/window[@name='windowVehicleStorage']/panel/rect/button[@name='btnToggleLockMode']/@style">icon32px, press, agfLock</set>
 				<remove xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/item_stack"></remove>
@@ -590,14 +638,182 @@
 				<append xpath="/windows/window[@name='windowVehicleStorage']/grid[@name='queue']">
 				   <item_stackAGF name="0"/>
 				</append>
+		</if>	
+		<if cond="game_version() &gt;= version(1,2,5) and mod_loaded('AGF-V2-Backpack60Plus') == false and mod_loaded('AGF-V2-Backpack72Plus') == false and mod_loaded('AGF-V2-Backpack84Plus') == false and mod_loaded('AGF-V2-Backpack120-1Plus') == false">
+				<set xpath="/windows/window[@name='windowLooting']/panel/rect/button[@name='btnToggleLockMode']/@style">icon32px, press, agfLock</set>
+				<set xpath="/windows/window[@name='windowVehicleStorage']/panel/rect/button[@name='btnToggleLockMode']/@style">icon32px, press, agfLock</set>
+				<remove xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/item_stack"></remove>
+				<append xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']">
+				   <item_stackAGF name="0"/>
+				</append>	
+				<remove xpath="/windows/window[@name='windowVehicleStorage']/grid[@name='queue']/vehicle_item_stack"></remove>
+				<append xpath="/windows/window[@name='windowVehicleStorage']/grid[@name='queue']">
+				   <vehicle_item_stackAGF name="0"/>
+				</append>
 		</if>		
 	</conditional>	
 
 	<conditional><!--A HUD only change for 7d2d version 2.2+-->
 		<if cond="game_version() &gt;= version(1,2,2)">
-				<remove xpath="//sprite[@sprite='ui_game_loot_stage_bad']"/>
+			<remove xpath="//sprite[@sprite='ui_game_loot_stage_bad']"/>
 		</if>		
 	</conditional>		
+
+<!-- THESE have to load AFTER both mods load.... the whole alphabetical order thang.. Does it HAVE to be it's own modlet?! dammit.
+<!{1}**Conditionals for compatibility with other mods.**{1}>
+<conditional>
+	<if cond="mod_loaded('WMM12SlotToolbelt')">
+		<!{1}**Lowered & Centered Toolbelt**{1}>
+			<set xpath="/windows/window[@name='windowToolbelt']/@pos">-451,82</set>
+			
+		<!{1}**Toolbelt Slot Numbers Display**{1}>
+			<!{1}**REMOVABILITY = it is safe to delete JUST this section**{1}>
+			<append xpath="/windows/window[@name='windowToolbelt']/rect">
+				<!{1}**adding the slot indicator for 11 and 12**{1}>
+				
+				<sprite depth="19" pos="782,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="782,10" width="14" height="12" text="[DECEA3]11" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="857,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="857,10" width="14" height="12" text="[DECEA3]12" font_size="12" color="" justify="center"/>				
+			</append>	
+	</if>
+	<if cond="mod_loaded('15SlotToolbelt')">
+		<!{1}**Removal of water, food, and xp bars on toolbelt**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Water']" /><!{1}**water display**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Food']" />	<!{1}**food display**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='0,6']" /><!{1}**XP display**{1}>
+	
+		<!{1}**Lowered & Centered Toolbelt**{1}>
+			<set xpath="/windows/window[@name='windowToolbelt']/@pos">-564,82</set>
+			
+		<!{1}**Toolbelt Slot Numbers Display**{1}>
+			<!{1}**REMOVABILITY = it is safe to delete JUST this section**{1}>
+			<append xpath="/windows/window[@name='windowToolbelt']/rect">
+				<sprite depth="19" pos="32,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="32,10" width="14" height="12" text="[DECEA3]1" font_size="12" color="" justify="center"/>
+					
+				<sprite depth="19" pos="107,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="107,10" width="14" height="12" text="[DECEA3]2" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="182,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="182,10" width="14" height="12" text="[DECEA3]3" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="257,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="257,10" width="14" height="12" text="[DECEA3]4" font_size="12" color="" justify="center"/>		
+
+				<sprite depth="19" pos="332,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="332,10" width="14" height="12" text="[DECEA3]5" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="407,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="407,10" width="14" height="12" text="[DECEA3]6" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="482,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="482,10" width="14" height="12" text="[DECEA3]7" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="557,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="557,10" width="14" height="12" text="[DECEA3]8" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="632,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="632,10" width="14" height="12" text="[DECEA3]9" font_size="12" color="" justify="center"/>
+
+				<sprite depth="19" pos="707,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="707,10" width="14" height="12" text="[DECEA3]10" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="782,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="782,10" width="14" height="12" text="[DECEA3]11" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="857,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="857,10" width="14" height="12" text="[DECEA3]12" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="932,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="932,10" width="14" height="12" text="[DECEA3]13" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="1007,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="1007,10" width="14" height="12" text="[DECEA3]14" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="1082,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="1082,10" width="14" height="12" text="[DECEA3]15" font_size="12" color="" justify="center"/>
+			</append>
+	
+	</if>
+	<if cond="mod_loaded('Dewtas18SlotToolbelt')">
+		<!{1}**Removal of water, food, and xp bars on toolbelt**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Water']" /><!{1}**water display**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@stat_type='Food']" />	<!{1}**food display**{1}>
+			<remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='-210,6']" /><!{1}**XP display**{1}>
+	
+		<!{1}**Lowered & Centered Toolbelt**{1}>
+			<set xpath="/windows/window[@name='windowToolbelt']/@pos">-468,82</set><!{1}**now centered with cursor and my compass marker.**{1}>
+			
+		<!{1}**Toolbelt Slot Numbers Display**{1}>
+			<!{1}**REMOVABILITY = it is safe to delete JUST this section**{1}>
+			<append xpath="/windows/window[@name='windowToolbelt']/rect">
+				<sprite depth="19" pos="-178,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="-178,10" width="14" height="12" text="[DECEA3]1" font_size="12" color="" justify="center"/>
+					
+				<sprite depth="19" pos="-103,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="-103,10" width="14" height="12" text="[DECEA3]2" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="-28,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="-28,10" width="14" height="12" text="[DECEA3]3" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="47,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="47,10" width="14" height="12" text="[DECEA3]4" font_size="12" color="" justify="center"/>		
+
+				<sprite depth="19" pos="122,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="122,10" width="14" height="12" text="[DECEA3]5" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="197,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="197,10" width="14" height="12" text="[DECEA3]6" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="272,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="272,10" width="14" height="12" text="[DECEA3]7" font_size="12" color="" justify="center"/>	
+
+				<sprite depth="19" pos="347,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="347,10" width="14" height="12" text="[DECEA3]8" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="422,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="422,10" width="14" height="12" text="[DECEA3]9" font_size="12" color="" justify="center"/>
+
+				<sprite depth="19" pos="497,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="497,10" width="14" height="12" text="[DECEA3]10" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="572,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="572,10" width="14" height="12" text="[DECEA3]11" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="647,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="647,10" width="14" height="12" text="[DECEA3]12" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="722,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="722,10" width="14" height="12" text="[DECEA3]13" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="797,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="797,10" width="14" height="12" text="[DECEA3]14" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="872,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="872,10" width="14" height="12" text="[DECEA3]15" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="947,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="947,10" width="14" height="12" text="[DECEA3]16" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="1022,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="1022,10" width="14" height="12" text="[DECEA3]17" font_size="12" color="" justify="center"/>
+				
+				<sprite depth="19" pos="1097,10" height="13" width="14" color="0,0,0,250" type="sliced" foregroundlayer="true" />		
+				<label depth="20" name="slot#" pos="1097,10" width="14" height="12" text="[DECEA3]18" font_size="12" color="" justify="center"/>
+				
+			</append>
+	
+	</if>
+
+
+
+</conditional>
+
+-->
+
+
 	
 	
 	
