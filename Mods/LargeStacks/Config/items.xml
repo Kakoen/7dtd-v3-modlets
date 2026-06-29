@@ -2,10 +2,12 @@
 	<!-- Drinks -->
 		<set xpath="/items/item[@name='drinkJarRiverWater']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='drinkJarBoiledWater']/property[@name='Stacknumber']/@value">100</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='drinkJarEmpty']/property[@name='Stacknumber']/@value">125</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarPureMineralWater']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarYuccaJuice']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarGoldenRodTea']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarRedTea']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='drinkJarHoneyTea']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkYuccaJuiceSmoothie']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarCoffee']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='drinkJarBeer']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
@@ -19,13 +21,19 @@
 		<set xpath="/items/item[@name='foodCornBread']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodShamSandwich']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodRawMeat']/property[@name='Stacknumber']/@value">500</set> <!-- Default 250 -->
+		<set xpath="/items/item[@name='foodRawMeatBundle']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodCharredMeat']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodGrilledMeat']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodBoiledMeat']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodEggBoiled']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodEgg']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodMeatStew']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodSteakAndPotato']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodHoneyGlazedSham']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodHoneyBrisket']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodHoboStew']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodFishTacos']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodTunaFishGravyToast']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodBakedPotato']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodBlueberryPie']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='foodCornOnTheCob']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
@@ -41,8 +49,10 @@
 		<set xpath="/items/item[@name='foodCropBlueberries']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropCorn']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropGraceCorn']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
+		<set xpath="/items/item[@name='foodCornMeal']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropPotato']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropMushrooms']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
+		<set xpath="/items/item[@name='foodCropMushroomsRadiated']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropYuccaFruit']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<set xpath="/items/item[@name='foodCropPumpkin']/property[@name='Stacknumber']/@value">250</set> <!-- Default 125 -->
 		<remove xpath="/items/item[@name='foodShamChowder']"/>
@@ -81,9 +91,17 @@
 				</effect_group>
 			</item>
 		</append>
-				
+	
+	<!-- Hazard Reducers -->
+	
+		<set xpath="/items/item[@name='foodBurntSmoothie']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodOasisSmoothie']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodFrostbiteSmoothie']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodAtomicSmoothie']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+	
 	<!-- Medical Items -->
-		<set xpath="/items/item[@name='foodHoney']/property[@name='Stacknumber']/@value">20</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='foodHoney']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
+		<set xpath="/items/item[@name='resourceBeeswax']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='medicalAloeCream']/property[@name='Stacknumber']/@value">50</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='medicalFirstAidBandage']/property[@name='Stacknumber']/@value">20</set> <!-- Default 5 -->
 		<set xpath="/items/item[@name='medicalFirstAidKit']/property[@name='Stacknumber']/@value">20</set> <!-- Default 5 -->
@@ -154,6 +172,7 @@
 		<set xpath="/items/item[@name='resourceFishingWeight']/property[@name='Stacknumber']/@value">500</set> <!-- Default 250 -->
 		<set xpath="/items/item[@name='resourceTrophy1']/property[@name='Stacknumber']/@value">500</set> <!-- Default 250 -->
 		<set xpath="/items/item[@name='resourceTrophy2']/property[@name='Stacknumber']/@value">500</set> <!-- Default 250 -->
+		<set xpath="/items/item[@name='resourceLockPickBundle']/property[@name='Stacknumber']/@value">10</set> <!-- Default 5 -->
 		
 	<!-- Resource Bundles -->	
 		<append xpath="/items/item[@name='resourceCoalBundle']">
@@ -163,6 +182,12 @@
 			</property>
 		</append>
 		<append xpath="/items/item[@name='resourceLeadBundle']">
+			<property name="Stacknumber" value="10"/> <!-- Default 5 -->
+			<property class="Action0">
+				<property name="Create_item_count" value="10000"/> <!-- Default 6000 -->
+			</property>
+		</append>
+		<append xpath="/items/item[@name='resourceScrapBrassBundle']">
 			<property name="Stacknumber" value="10"/> <!-- Default 5 -->
 			<property class="Action0">
 				<property name="Create_item_count" value="10000"/> <!-- Default 6000 -->
@@ -202,8 +227,6 @@
 	<!-- Misc -->
 		<set xpath="/items/item[@name='resourceSewingKit']/property[@name='Stacknumber']/@value">50</set> <!-- Default 20 -->
 		<set xpath="/items/item[@name='resourceOil']/property[@name='Stacknumber']/@value">100</set> <!-- Default 50 -->
-		<set xpath="/items/item[@name='toolCookingPot']/property[@name='Stacknumber']/@value">250</set> <!-- Default 3 -->
-		<set xpath="/items/item[@name='toolCookingGrill']/property[@name='Stacknumber']/@value">250</set> <!-- Default 3 -->
 		<set xpath="/items/item[@name='toolBeaker']/property[@name='Stacknumber']/@value">250</set> <!-- Default 10 -->
 		<set xpath="/items/item[@name='resourceRepairKit']/property[@name='Stacknumber']/@value">100</set> <!-- Default 25 -->
 		<set xpath="/items/item[@name='resourceArmorCraftingKit']/property[@name='Stacknumber']/@value">100</set> <!-- Default 25 -->
@@ -217,8 +240,6 @@
 		<set xpath="/items/item[@name='meleeToolFlashlight02']/property[@name='Stacknumber']/@value">50</set> <!-- Default 1 -->
 		<set xpath="/items/item[@name='meleeToolWireTool']/property[@name='Stacknumber']/@value">50</set> <!-- Default 1 -->
 		<set xpath="/items/item[@name='meleeToolPaintTool']/property[@name='Stacknumber']/@value">50</set> <!-- Default 1 -->
-		<set xpath="/items/item[@name='toolBellows']/property[@name='Stacknumber']/@value">10</set> <!-- Default 1 -->
-		<set xpath="/items/item[@name='toolAnvil']/property[@name='Stacknumber']/@value">10</set> <!-- Default 1 -->
 		<set xpath="/items/item[@name='toolForgeCrucible']/property[@name='Stacknumber']/@value">10</set> <!-- Default 1 -->
 		<set xpath="/items/item[@name='smallEngine']/property[@name='Stacknumber']/@value">10</set> <!-- Default 1 -->
 		<set xpath="/items/item[@name='bucketEmpty']/property[@name='Stacknumber']/@value">10</set> <!-- Default 1 -->
