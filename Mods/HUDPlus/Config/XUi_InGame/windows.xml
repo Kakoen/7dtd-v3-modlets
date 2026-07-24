@@ -518,14 +518,14 @@
 
 	<!--Added the Day and Time onto every window.-->
 	<append xpath="/windows/window[@name='windowPagingHeader']">
-		<sprite depth="1" name="timeBackground" sprite="ui_game_header_fill" width="230" height="34" pos="-345,-5" color="[black]"/>
-		<sprite depth="2" name="dayTimeIcon" width="24" height="24" pos="-330,-10" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" visible="{showtime}"/>
-		<label depth="2" name="dayTimeLabel" pos="-300,-12" width="230" height="28" text="{mapdaytimetitle}: [DECEA3]{mapdaytime}[-]" font_size="22" controller="MapStats" visible="{showtime}"/>
+		<sprite depth="1" name="timeBackground" sprite="ui_game_header_fill" width="230" height="34" pos="-345,-5" color="0,0,0,225" type="sliced" foregroundlayer="true"/>
+		<sprite depth="2" name="dayTimeIcon" width="24" height="24" pos="-339,-22" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" pivot="left" visible="{showtime}"/>
+		<label depth="2" name="dayTimeLabel" pos="-309,-22" width="188" height="28" text="{mapdaytimetitle}: [DECEA3]{mapdaytime}[-]" font_size="20" justify="left" pivot="left" controller="MapStats" visible="{showtime}"/>
 	</append>
 	<append xpath="/windows/window[@name='windowNonPagingHeader']">
-		<sprite depth="1" name="timeBackground" sprite="ui_game_header_fill" width="230" height="34" pos="-345,-5" color="[black]"/>
-		<sprite depth="2" name="dayTimeIcon" width="24" height="24" pos="-330,-10" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" visible="{showtime}"/>
-		<label depth="2" name="dayTimeLabel" pos="-300,-12" width="230" height="28" text="{mapdaytimetitle}: [DECEA3]{mapdaytime}[-]" font_size="22" controller="MapStats" visible="{showtime}"/>
+		<sprite depth="1" name="timeBackground" sprite="ui_game_header_fill" width="230" height="34" pos="-345,-5" color="0,0,0,225" type="sliced" foregroundlayer="true"/>
+		<sprite depth="2" name="dayTimeIcon" width="24" height="24" pos="-339,-22" sprite="ui_game_symbol_clock" color="[iconColor]" foregroundlayer="true" pivot="left" visible="{showtime}"/>
+		<label depth="2" name="dayTimeLabel" pos="-309,-22" width="188" height="28" text="{mapdaytimetitle}: [DECEA3]{mapdaytime}[-]" font_size="20" justify="left" pivot="left" controller="MapStats" visible="{showtime}"/>
 	</append>
 	
 	
@@ -968,14 +968,6 @@
 					<sprite depth="7" name="flightAssistYLockLock" sprite="ui_game_symbol_lock" size="12,12" pos="25,-13" pivot="center" color="[white]" foregroundlayer="true" visible="{flaVehicleFlightAssistYLockVisible}" tooltip_key="xuiFlightAssist_YLock_Icon_Tooltip"/>
 					<label depth="5" name="flightAssistModeText" pos="65,-13" width="64" height="16" justify="center" pivot="center" font_size="16" color="[white]" text="{flaVehicleFlightAssistModeText}" tooltip="{flaVehicleFlightAssistModeTooltip}"/>
 				</rect>
-			</append>
-		</if>
-	</conditional>
-	<conditional>
-		<if cond="mod_loaded('AGF-NoEAC-EnhancedAGF') and (mod_loaded('AGF-NoEAC-AutoRun') or mod_loaded('AGF-NoEAC-FlightAssist'))">
-			<!-- UPDATE THIS: depends on vehicleAuxPanelAGF/auxModeIconsColumn chain; verify for 3.0 -->
-			<append xpath="/windows/window[@name='HUDRightStatBars']/rect[@name='vehicleAuxPanelAGF']/rect[@name='auxModeIconsColumn']">
-				<sprite depth="6" name="driveModeIndicatorExternal" sprite="ui_game_symbol_drive" size="34,34" pos="10,-21" pivot="center" color="245,245,245,255" foregroundlayer="true" tooltip="Cruise Control"/>
 			</append>
 		</if>
 	</conditional>
