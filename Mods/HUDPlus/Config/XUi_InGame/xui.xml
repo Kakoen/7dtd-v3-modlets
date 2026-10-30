@@ -6,6 +6,10 @@
 		<append xpath="/xui/window_group[@name='compass']">
 			<window name="windowLocation"/>
 		</append>
-	
+
+		<append xpath="/xui/window_group[@name='ingameMenu']">
+			<window name="windowAGFFeatures"/>
+		</append>
+
 
 </AGF-HUDPlus>

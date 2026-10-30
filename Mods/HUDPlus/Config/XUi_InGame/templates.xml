@@ -47,7 +47,7 @@
 
 
 	<conditional>
-		<if cond="mod_loaded('AGF-BackpackPlus-060Slots') == false and mod_loaded('AGF-BackpackPlus-072Slots') == false and mod_loaded('AGF-BackpackPlus-084Slots') == false and mod_loaded('AGF-BackpackPlus-119Slots') == false">
+		<if cond="game_version() &gt;= version(1,3,30) or (mod_loaded('AGF-BackpackPlus-060Slots') == false and mod_loaded('AGF-BackpackPlus-072Slots') == false and mod_loaded('AGF-BackpackPlus-084Slots') == false and mod_loaded('AGF-BackpackPlus-119Slots') == false)">
 				
 				<append xpath="/templates">
 					<item_stackAGF controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false" cell_size="[itemStack:width]">
@@ -62,8 +62,10 @@
 							<texture depth="3" name="backgroundTexture" material="Materials/Transparent Colored"
 								size="${-2+cell_size},${-2+cell_size}" />
 							<sprite depth="8" name="favoriteIcon" width="24" height="24" sprite="server_favorite" pos="2,-2" foregroundlayer="true" visible="{isfavorite}"/>
-							<sprite depth="7" name="itemIcon" width="${-11+cell_size}" height="${-11+cell_size}" atlas="ItemIconAtlas" sprite="{itemicon}" pivot="center" foregroundlayer="true" color="{iconcolor}"
-								pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" />
+							<rect name="itemIconHoverEnlargeEncapsulation">
+								<sprite depth="7" name="itemIcon" width="${-11+cell_size}" height="${-11+cell_size}" atlas="ItemIconAtlas" sprite="{itemicon}" pivot="center" foregroundlayer="true" color="{iconcolor}"
+									pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" />
+							</rect>
 							<sprite depth="8" name="lockTypeIcon" width="24" height="24" sprite="{locktypeicon}" pos="2,-2" foregroundlayer="true"/>
 							<sprite depth="8" name="itemtypeicon" width="24" height="24" sprite="ui_game_symbol_{itemtypeicon}" pos="2,-2" foregroundlayer="true" visible="{hasitemtypeicon}" color="{itemtypeicontint}" />
 

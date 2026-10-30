@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xml>
-  <Name value="AGF-HUDPlus-1Main" />
-  <DisplayName value="AGF HUDPlus" />
-  <Version value="6.5.2" />
+  <Name value="AGF-1HUDPlus" />
+  <DisplayName value="AGF - HUD Plus - V3" />
+  <Version value="6.6.2" />
   <Description value="Comprehensive HUD overhaul with cleaner stats, wider compass, and menus." />
   <Author value="AuroraGiggleFairy (AGF)" />
   <Website value="https://auroragigglefairy.github.io/" />
